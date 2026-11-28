@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trung Hoa Ngữ — Bài 1</title>
+<style>
+:root{--red:#a93226;--red2:#d94b36;--gold:#f6c85f;--ink:#35251c;--paper:#fff8e9;--green:#28744f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(#f7dba8,#fff7e5 45%,#dcefdc);min-height:100vh}
+main{max-width:760px;margin:auto;padding:14px 13px 30px}
+.top{background:linear-gradient(135deg,#9e2d22,#d44b34);color:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 7px 0 #77241d}
+.top h1{font-size:clamp(26px,6vw,38px);margin:0}.top p{margin:5px 0 0}
+.scene{height:180px;position:relative;overflow:hidden;border-radius:18px;margin:14px 0;background:linear-gradient(#83c8ed 0 60%,#c8e6a5 60%);border:2px solid #fff2ce}
+.sun{position:absolute;right:24px;top:18px;width:48px;height:48px;background:#ffe28b;border-radius:50%;box-shadow:0 0 0 10px #ffe28b44}
+.mountain{position:absolute;bottom:35px;width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent;border-bottom:105px solid #76a97b}
+.m1{left:-20px}.m2{left:130px;border-bottom-color:#5f956e}.m3{right:-40px;border-bottom-color:#8cb77d}
+.house{position:absolute;bottom:26px;left:42%;width:100px;height:72px;background:#f5c77c;border:3px solid #a64a2b;border-radius:5px}
+.roof{position:absolute;bottom:93px;left:calc(42% - 12px);width:124px;height:25px;background:#a93226;clip-path:polygon(0 100%,15% 0,85% 0,100% 100%)}
+.lantern{position:absolute;top:26px;width:24px;height:32px;border-radius:9px;background:#d83224;border:2px solid #f6c85f}
+.lantern:before,.lantern:after{content:"";position:absolute;left:9px;width:2px;height:9px;background:#f6c85f}.lantern:before{top:-9px}.lantern:after{bottom:-9px}
+.l1{left:22%}.l2{left:70%}
+.person{position:absolute;bottom:18px;left:20%;font-size:52px;filter:drop-shadow(0 3px 0 #fff)}
+.rabbit{position:absolute;bottom:18px;right:19%;font-size:52px;filter:drop-shadow(0 3px 0 #fff)}
+.card{background:#fffdf7;border:2px solid #efd5a1;border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 4px 0 #e8d2a9}
+.tag{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--red)}
+h2{font-size:23px;margin:6px 0 12px}
+.big{text-align:center;font-size:44px;font-weight:900;margin:10px 0}.py{text-align:center;color:#94352b;font-size:22px;font-weight:800}.meaning{text-align:center;font-size:18px;margin:5px 0 14px}
+button{font:inherit;font-weight:800;min-height:48px;border:0;border-radius:13px;padding:12px 15px;background:var(--red);color:white;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.soft{background:#f4e5c5;color:var(--ink);border:1px solid #dfc48e}.green{background:var(--green)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap}.buttons button{flex:1}
+.options{display:grid;gap:9px;margin:14px 0}.options button{text-align:left;background:#fff;color:var(--ink);border:2px solid #ead8b8}.options .yes{background:#e4f4e8;border-color:var(--green)}.options .no{background:#ffebe6;border-color:var(--red)}
+.feedback{min-height:28px;font-weight:750;margin:8px 0}
+progress{width:100%;height:12px;accent-color:var(--green)}
+small,.note{color:#6e5d4e;line-height:1.5}
+.hidden{display:none!important}
+footer{text-align:center;font-size:12px;color:#6b5b4c;padding:20px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div style="font-size:32px">🏮 🐇 🏮</div><h1>TRUNG HOA NGỮ</h1><p>Học tiếng Trung qua hành trình khám phá</p></header>
+<div class="scene" aria-label="Làng Hoa Ngữ minh họa"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="house"></div><div class="roof"></div><div class="lantern l1"></div><div class="lantern l2"></div><div class="person">🧑🏻‍🎒</div><div class="rabbit">🐇</div></div>
+
+<section class="card" id="intro">
+<div class="tag">CHẶNG 1 · BÀI 1</div><h2>Bí mật của âm thanh</h2>
+<p>Tiểu Minh vừa đến Làng Hoa Ngữ. Tiểu Ngọc sẽ giúp bạn khám phá Pinyin và thanh điệu tiếng Trung.</p>
+<div class="big">你好</div><div class="py">Nǐ hǎo</div><div class="meaning">Xin chào!</div>
+<div class="buttons"><button onclick="say('你好，欢迎来到汉语世界！')">🔊 Nghe lời chào</button><button class="soft" onclick="begin()">Bắt đầu →</button></div>
+<p class="note">Pinyin là hệ thống dùng chữ cái Latin để ghi cách phát âm tiếng Trung phổ thông. Bài này có 5 câu hỏi ngắn.</p>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="tag">NHIỆM VỤ HỌC TẬP <span style="float:right">🪙 <span id="coins">0</span></span></div>
+<progress id="bar" max="5" value="0"></progress><h2 id="qtitle"></h2>
+<div class="big" id="qword"></div><div class="py" id="qpy"></div><p id="qtext"></p>
+<div class="options" id="opts"></div><div class="feedback" id="feed" aria-live="polite"></div>
+<div class="buttons"><button class="soft" onclick="hear()">🔊 Nghe</button><button id="next" disabled onclick="advance()">Tiếp tục →</button></div>
+</section>
+
+<section class="card hidden" id="done">
+<div class="tag">BÀI HỌC HOÀN THÀNH</div><h2>🎉 Cánh cửa đầu tiên đã mở!</h2><div class="big">🏅</div><div class="meaning">Huy hiệu Người Khai Mở Ngôn Ngữ</div><p id="result"></p>
+<div class="buttons"><button onclick="begin()">Chơi lại</button><button class="soft" onclick="review()">Ôn tập</button></div>
+</section>
+<section class="card hidden" id="rev"><div class="tag">ÔN TẬP</div><h2>Ghi nhớ</h2><p><b>Pinyin:</b> hệ thống phiên âm tiếng Trung.</p><p><b>mā:</b> thanh 1 — cao và ngang.</p><p><b>má:</b> thanh 2 — đi lên.</p><p><b>mǎ:</b> thanh 3 — thấp, có thể nhấc lên khi đọc riêng.</p><p><b>mà:</b> thanh 4 — đi xuống mạnh.</p><p><b>ma:</b> thanh nhẹ — ngắn và nhẹ.</p><button onclick="begin()">Quay lại chơi</button></section>
+<footer>Game thử nghiệm HTML · Minh họa bằng CSS/emoji · Âm thanh đọc bằng giọng trình duyệt</footer>
+</main>
+<script>
+const data=[
+{title:"Câu 1 / 5 · Pinyin",word:"拼音",py:"Pīnyīn",text:"Pinyin dùng để làm gì?",choices:["Ghi cách phát âm tiếng Trung","Đếm số chữ Hán","Đặt tên nhân vật"],ans:0,ex:"Đúng! Pinyin giúp người học biết cách phát âm chữ Hán.",voice:"拼音"},
+{title:"Câu 2 / 5 · Thanh 1",word:"mā",py:"Thanh 1",text:"Thanh 1 thường được đọc như thế nào?",choices:["Cao và ngang","Đi lên","Đi xuống mạnh"],ans:0,ex:"Chính xác! Thanh 1 giữ giọng cao và đều.",voice:"妈"},
+{title:"Câu 3 / 5 · Thanh 2",word:"má",py:"Thanh 2",text:"Thanh 2 có hướng giọng như thế nào?",choices:["Đi xuống","Đi lên","Cao và ngang"],ans:1,ex:"Đúng rồi! Thanh 2 có hướng đi lên.",voice:"麻"},
+{title:"Câu 4 / 5 · Thanh 3",word:"mǎ",py:"Thanh 3",text:"mǎ mang thanh điệu nào?",choices:["Thanh 1","Thanh 3","Thanh 4"],ans:1,ex:"Tuyệt! mǎ là thanh 3.",voice:"马"},
+{title:"Câu 5 / 5 · Từ đầu tiên",word:"你好",py:"Nǐ hǎo",text:"你好 có nghĩa là gì?",choices:["Cảm ơn","Xin chào","Tạm biệt"],ans:1,ex:"Chính xác! 你好 nghĩa là Xin chào. Khi nói tự nhiên, nǐ hǎo thường đọc gần như ní hǎo do biến điệu.",voice:"你好"}
+];
+let n=0,coin=0,correct=0,done=false;
+function page(id){["intro","quiz","done","rev"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function begin(){n=0;coin=0;correct=0;page("quiz");draw()}
+function draw(){done=false;let q=data[n];document.getElementById("qtitle").textContent=q.title;document.getElementById("qword").textContent=q.word;document.getElementById("qpy").textContent=q.py;document.getElementById("qtext").textContent=q.text;document.getElementById("coins").textContent=coin;document.getElementById("bar").value=n;document.getElementById("feed").textContent="";document.getElementById("next").disabled=true;document.getElementById("next").textContent=n===4?"Nhận phần thưởng":"Tiếp tục →";
+let o=document.getElementById("opts");o.innerHTML="";q.choices.forEach((c,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+c;b.onclick=()=>choose(i,b);o.appendChild(b)})}
+function choose(i,b){if(done)return;done=true;let q=data[n],bs=[...document.querySelectorAll("#opts button")];bs.forEach(x=>x.disabled=true);let f=document.getElementById("feed");if(i===q.ans){b.classList.add("yes");coin+=10;correct++;f.textContent="✨ "+q.ex}else{b.classList.add("no");bs[q.ans].classList.add("yes");f.textContent="💡 Chưa đúng. "+q.ex}document.getElementById("coins").textContent=coin;document.getElementById("bar").value=n+1;document.getElementById("next").disabled=false}
+function advance(){if(!done)return;if(n<4){n++;draw()}else{page("done");document.getElementById("result").textContent=`Bạn trả lời đúng ${correct}/5 câu và nhận ${coin} xu vàng.`;try{localStorage.setItem("trungHoaNguBai1",JSON.stringify({correct,coin,completed:true}))}catch(e){}}}
+function hear(){say(data[n].voice)}
+function say(text){if(!window.speechSynthesis){alert("Thiết bị chưa hỗ trợ đọc văn bản. Bạn vẫn có thể chơi phần câu hỏi.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="zh-CN";u.rate=.82;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang.toLowerCase().startsWith("zh"));if(v)u.voice=v;speechSynthesis.speak(u)}
+function review(){page("rev")}
+</script>
+</body></html>
