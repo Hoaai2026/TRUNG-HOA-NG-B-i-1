@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d67"><title>Học Trung Hoa Ngữ</title>
+<style>
+:root{--navy:#173d67;--blue:#2466a5;--gold:#f1bd54;--bg:#f3f6fb;--ink:#18283b;--muted:#63748a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#173d67,#2876ae);color:white;padding:22px max(18px,calc((100% - 1120px)/2))}
+header h1{margin:0;font-size:clamp(25px,4vw,36px)}header p{margin:5px 0 0;color:#e2efff}
+main{max-width:1120px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:300px 1fr;gap:18px}
+.panel,.lesson{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 22px #1d3b5c10}
+h2{font-size:20px;margin:0 0 12px}.stages{display:grid;gap:7px;max-height:680px;overflow:auto}
+.stage{border:1px solid #e0e8f1;background:#fff;text-align:left;border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.stage.active{border-color:var(--blue);background:#edf5ff;box-shadow:inset 3px 0 var(--blue)}.stage b{display:block}.stage small{color:var(--muted)}
+.lesson{min-width:0}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{background:#edf5ff;color:var(--blue);padding:5px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.art{width:100%;height:220px;object-fit:cover;border-radius:14px;background:#e8eef5;margin:14px 0}
+.topic-art{height:180px;object-fit:contain;background:#f7f9fc}
+.hanzi{font-size:clamp(32px,6vw,52px);font-weight:750;text-align:center;margin:12px 0 0;line-height:1.4}
+.pinyin{text-align:center;color:#2367a8;font-size:21px;margin:5px 0}
+.vi{text-align:center;font-size:18px;margin:8px 0 16px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,select,input{font:inherit}button.action{border:0;border-radius:11px;background:var(--blue);color:white;padding:10px 14px;cursor:pointer;font-weight:650}
+button.secondary{background:#eaf1f8;color:#23415f}button.gold{background:#f2bd55;color:#3d2b09}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{background:#f5f8fc;border-radius:10px;padding:10px;margin-top:12px;color:#42556b;min-height:42px}
+.searchrow{display:flex;gap:8px;margin:14px 0}.searchrow input{min-width:0;flex:1;border:1px solid #d9e2ec;border-radius:10px;padding:10px}
+.results{max-height:220px;overflow:auto}.result{padding:8px;border-bottom:1px solid #edf0f4;cursor:pointer}.result:hover{background:#f2f7fd}
+.notice{margin:16px 0;padding:12px 14px;border-left:4px solid #e1a638;background:#fff8e9;border-radius:8px;font-size:13px;color:#5e4b26}
+footer{max-width:1120px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:13px}
+@media(max-width:800px){main{grid-template-columns:1fr}.stages{grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px}.art{height:190px}}
+</style></head>
+<body><header><h1>學中文 · Học Trung Hoa Ngữ</h1><p>Học tiếng Trung qua hình ảnh · Nghe · Nói · Đọc · Ôn tập</p></header>
+<main><aside class="panel"><h2>14 chặng học</h2><div id="stages" class="stages">Đang tải giáo trình…</div></aside>
+<section class="lesson">
+<div class="topline"><span id="level" class="pill">Đang tải…</span><span id="counter" class="pill">0 / 13.250</span></div>
+<img id="art" class="art" alt="Hình minh họa bài học">
+<div class="topline"><h2 id="topic">Chủ đề bài học</h2><span id="lessonNo" class="pill"></span></div>
+<div class="hanzi" id="hanzi">你好！</div><div class="pinyin" id="pinyin"></div><div class="vi" id="vietnamese"></div>
+<div class="controls">
+<button class="action" id="female">🔊 Giọng nữ</button><button class="action" id="male">🔊 Giọng nam</button><button class="action gold" id="slow">🐢 Nghe chậm</button>
+<button class="action secondary" id="reveal">Ẩn/hiện nghĩa</button><button class="action secondary" id="prev">← Câu trước</button><button class="action" id="next">Câu tiếp →</button>
+</div>
+<div class="controls" style="margin-top:10px"><button class="action" id="mic">🎙️ Luyện nói bằng micro</button><button class="action secondary" id="stop">■ Dừng âm thanh</button></div>
+<div class="status" id="status">Chọn một chặng học để bắt đầu. Âm thanh sử dụng giọng tiếng Trung có sẵn trên thiết bị/trình duyệt.</div>
+<div class="searchrow"><input id="search" placeholder="Tìm câu tiếng Trung hoặc nghĩa tiếng Việt…"><button class="action secondary" id="searchBtn">Tìm</button></div><div id="results" class="results"></div>
+<div class="notice"><b>Thông tin quan trọng về bản này:</b> 13.250 câu hiện có là dữ liệu bản nháp được tạo theo khung mẫu, chưa được chuyên gia thẩm định toàn bộ ngữ pháp, Pinyin và bản dịch. Chức năng nghe dùng giọng đọc TTS của thiết bị; luyện nói dùng nhận dạng giọng nói của trình duyệt nếu được hỗ trợ. Đây chưa phải chấm điểm thanh điệu bằng AI. Cần rà soát nội dung và kiểm thử trên các thiết bị trước khi phát hành chính thức.</div>
+</section></main><footer>Học Trung Hoa Ngữ · Bản tổng hợp chạy trên web/GitHub Pages. Cần kết nối Internet lần đầu để tải dữ liệu; quyền micro cần HTTPS và sự cho phép của người dùng.</footer>
+<script src="./app.js"></script></body></html>

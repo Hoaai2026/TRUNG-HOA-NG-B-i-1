@@ -1,0 +1,15 @@
+{
+  "file": "Hoc_Trung_Hoa_Ngu_Ban_Tong_Hop_13250.zip",
+  "checked_records": 13250,
+  "exact_simplified_duplicates": 0,
+  "exact_traditional_duplicates": 0,
+  "normalized_pinyin_unique": 7241,
+  "normalized_pinyin_repeated_groups": 4416,
+  "normalized_pinyin_extra_occurrences": 6009,
+  "normalized_vietnamese_unique": 8827,
+  "normalized_vietnamese_repeated_groups": 4417,
+  "normalized_vietnamese_extra_occurrences": 4423,
+  "method": "Normalization removes whitespace and punctuation and lowercases Latin text. Pinyin and Vietnamese repeats are review signals, not proof of duplicate meaning.",
+  "important_limit": "No Chinese sentences were automatically rewritten or deleted because automatic paraphrasing could introduce incorrect Chinese, Pinyin, or translations. Existing corpus is machine-generated draft and needs linguistic review.",
+  "actions": "Added dedup_review_flags to each record and generated a CSV listing repeated Pinyin/translation groups for focused editing."
+}
