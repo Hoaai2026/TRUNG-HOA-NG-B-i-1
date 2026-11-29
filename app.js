@@ -9,10 +9,10 @@ const topicImages=[
  ['động vật','IMG-START-13_dong_vat.jpg'],['trái cây','IMG-START-14_trai_cay.jpg'],
  ['ăn uống','IMG-START-15_do_an_thuc_uong.jpg'],['thời gian','IMG-START-16_thoi_gian.jpg']
 ];
-function stageCover(level){return `./assets/stage/IMG-PANEL-${String(level+1).padStart(2,'0')}.jpg`}
+function stageCover(level){return `./IMG-PANEL-${String(level+1).padStart(2,'0')}.jpg`}
 function imageFor(r){
  const t=(r.topic||'').toLowerCase();
- for(const [key,file] of topicImages) if(t.includes(key.toLowerCase())) return `./assets/topic/${file}`;
+ for(const [key,file] of topicImages) if(t.includes(key.toLowerCase())) return `./${file}`;
  return stageCover(r.level_id||0);
 }
 function speak(rate,gender){
@@ -65,7 +65,7 @@ function search(){
 }
 async function init(){
  try{
- const res=await fetch('./data/corpus.json');corpus=await res.json();stageList=corpus.stages;
+ const res=await fetch('./corpus.json');corpus=await res.json();stageList=corpus.stages;
  renderStages();selectStage(0);
  $('#female').onclick=()=>speak(1,'female');$('#male').onclick=()=>speak(1,'male');$('#slow').onclick=()=>speak(.68,'female');
  $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
